@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Grade 7 Science: Understanding Our World | Bilingual Study Note & Quiz</title>
+  <!-- Font Awesome 6 (free icons for vivid visuals) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: linear-gradient(145deg, #f8f9fc 0%, #eef2f7 100%);
+      color: #1a2a3f;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+      overflow: hidden;
+      padding: 2rem 2rem 2rem 2rem;
+      transition: all 0.2s;
+    }
+
+    /* academic & vivid headers */
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b3b5f, #1b6b8f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border-left: 8px solid #f4c542;
+      padding-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1e4a6e;
+      margin-top: 1.8rem;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #f4c542;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #2c5a7a;
+      margin-top: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge {
+      background: #1e4a6e;
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: normal;
+      display: inline-block;
+      margin-right: 0.8rem;
+    }
+
+    /* cards and tables */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .info-card {
+      background: white;
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      padding: 1.2rem 1.5rem;
+      flex: 1 1 280px;
+      border-top: 5px solid #f4c542;
+      transition: transform 0.2s ease;
+    }
+    .info-card i {
+      font-size: 2rem;
+      color: #f4b842;
+      margin-bottom: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+      background: #ffffff;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    th {
+      background-color: #1e4a6e;
+      color: white;
+      padding: 12px 8px;
+      font-weight: 600;
+      text-align: center;
+    }
+    td {
+      border: 1px solid #dce5ec;
+      padding: 10px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) {
+      background-color: #f9fafc;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+    .step {
+      background: #f0f4f9;
+      border-radius: 1rem;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 1rem 0.5rem;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border-bottom: 3px solid #f4c542;
+    }
+    .step span {
+      font-size: 1.8rem;
+      display: block;
+    }
+
+    /* timer section */
+    .timer-box {
+      background: linear-gradient(110deg, #e6f0f9, #ffffff);
+      border-radius: 2rem;
+      padding: 1.2rem 2rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #cbdde9;
+    }
+    .timer-display {
+      font-family: monospace;
+      font-size: 3rem;
+      font-weight: bold;
+      background: #0b2b3b;
+      color: #ffd966;
+      padding: 0.2rem 1.2rem;
+      border-radius: 3rem;
+      letter-spacing: 4px;
+    }
+    .btn-timer {
+      background: #2c5a7a;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 0.2rem;
+    }
+    .btn-timer:hover {
+      background: #f4b842;
+      color: #1e3a4d;
+    }
+
+    /* quiz styling */
+    .quiz-container {
+      background: #ffffffdd;
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+    .question-item {
+      background: #fefefe;
+      border-left: 6px solid #f4c542;
+      margin-bottom: 1.5rem;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      transition: 0.1s;
+    }
+    .question-text {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-left: 1rem;
+    }
+    .options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f1f5f9;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+    button {
+      background-color: #1e4a6e;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-right: 1rem;
+    }
+    button:hover {
+      background-color: #f4b842;
+      color: #1e3a4d;
+      transform: scale(1.01);
+    }
+    .score-area {
+      background: #eef3fc;
+      padding: 1rem;
+      border-radius: 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #4c6a7e;
+    }
+    i.icon-accent {
+      color: #f4b842;
+      margin-right: 8px;
+    }
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header with visual flair -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <h1><i class="fas fa-flask"></i> Science: Understanding Our World Through Evidence<br><span style="font-size: 1.3rem;">วิทยาศาสตร์: เข้าใจโลกผ่านหลักฐาน</span></h1>
+    <div><i class="fas fa-graduation-cap fa-2x" style="color:#f4b842;"></i></div>
+  </div>
+  <p style="font-size: 1.1rem; margin-top: 0.5rem;"><strong>Grade 7 Thai Bilingual Edition · Subject: Science (Mo1-L1)</strong> — Teacher's Study Note & Interactive Quiz</p>
+
+  <!-- ========= READING ACTIVITY + TIMER ========= -->
+  <div class="timer-box">
+    <div><i class="fas fa-hourglass-half fa-2x" style="color:#1e4a6e;"></i> <strong style="font-size:1.2rem;">📖 15-MINUTE READING ACTIVITY</strong><br>Read the study note thoroughly. Try to finish in 15 min.</div>
+    <div style="text-align: center;">
+      <div class="timer-display" id="timerDisplay">15:00</div>
+      <div style="margin-top: 0.5rem;">
+        <button class="btn-timer" id="startTimerBtn"><i class="fas fa-play"></i> Start Reading</button>
+        <button class="btn-timer" id="resetTimerBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= STUDY NOTE CONTENT (vivid tables + visuals) ========= -->
+  <section>
+    <h2><i class="fas fa-brain icon-accent"></i> § 1. Definition of Science / นิยามของวิทยาศาสตร์</h2>
+    <p><strong>Science is the study of nature and the behavior of natural things, and the knowledge gained through observation and understanding.</strong><br>📘 วิทยาศาสตร์คือการศึกษาธรรมชาติและพฤติกรรมของสิ่งต่าง ๆ ในธรรมชาติ และความรู้ที่ได้จากการสังเกตและทำความเข้าใจ</p>
+    <div class="card-grid">
+      <div class="info-card"><i class="fas fa-moon"></i> <strong>Superstition</strong><br> belief without evidence → replaced by <strong>Evidence & Investigation</strong></div>
+      <div class="info-card"><i class="fas fa-rainbow"></i> <strong>Science in action</strong><br>Rainbow = refraction, Thunder = sound waves, Germs cause disease</div>
+      <div class="info-card"><i class="fas fa-lightbulb"></i> <strong>Science everywhere</strong><br>Cars, phones, light bulbs, pens — all shaped by science.</div>
+    </div>
+  </section>
+
+  <h2><i class="fas fa-microscope"></i> § 2. Contributions of Scientists / คุณูปการของนักวิทยาศาสตร์</h2>
+  <table>
+    <thead><tr><th>Scientist / นักวิทยาศาสตร์</th><th>Contribution / ผลงาน</th><th>Impact / ผลกระทบ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Galileo Galilei</td><td>Improved Telescope</td><td>Founded modern astronomy</td></tr>
+      <tr><td>Marie Curie</td><td>Radioactivity research</td><td>Enabled X‑rays, cancer therapy</td></tr>
+      <tr><td>Isaac Newton</td><td>Laws of motion & gravity</td><td>Foundation of classical physics</td></tr>
+      <tr><td>Albert Einstein</td><td>Theory of Relativity</td><td>Reshaped modern physics</td></tr>
+      <tr><td>Nikola Tesla</td><td>Alternating Current (AC)</td><td>Global power distribution</td></tr>
+    </tbody>
+  </table>
+
+  <h2><i class="fas fa-cogs"></i> § 3. World‑Changing Inventions / สิ่งประดิษฐ์ที่เปลี่ยนโลก</h2>
+  <table>
+    <thead><tr><th>Inventor</th><th>Invention</th><th>Importance</th></tr></thead>
+    <tbody>
+      <tr><td>Thomas Edison</td><td>Light Bulb</td><td>Work & live after sunset</td></tr>
+      <tr><td>Alexander G. Bell</td><td>Telephone</td><td>Long‑distance communication</td></tr>
+      <tr><td>J. R. Oppenheimer</td><td>Atomic energy</td><td>Reshaped world history & energy</td></tr>
+      <tr><td>Wright Brothers</td><td>Airplane</td><td>Global travel & aviation</td></tr>
+      <tr><td>Johannes Gutenberg</td><td>Printing Press</td><td>Spread knowledge & mass education</td></tr>
+      <tr><td>Galileo Galilei</td><td>Improved Telescope</td><td>Exploring the universe</td></tr>
+    </tbody>
+  </table>
+
+  <h2><i class="fas fa-chalkboard-user"></i> § 4. The Scientific Process / กระบวนการทางวิทยาศาสตร์</h2>
+  <div class="process-steps">
+    <div class="step"><span>🔍</span>1. Observation & Problem</div>
+    <div class="step"><span>🧪</span>2. Hypothesis</div>
+    <div class="step"><span>⚗️</span>3. Experiment</div>
+    <div class="step"><span>📊</span>4. Data Analysis</div>
+    <div class="step"><span>📝</span>5. Conclusion</div>
+  </div>
+  <table>
+    <tr><th>Step</th><th>Description (EN)</th><th>คำอธิบาย (TH)</th></tr>
+    <tr><td>1</td><td>Notice something & ask a question</td><td>สังเกตและตั้งคำถามจากปรากฏการณ์</td></tr>
+    <tr><td>2</td><td>Make a testable prediction</td><td>ตั้งสมมติฐานที่สามารถทดสอบได้</td></tr>
+    <tr><td>3</td><td>Design & perform tests</td><td>วางแผนและทำการทดลอง</td></tr>
+    <tr><td>4</td><td>Collect & explain results</td><td>วิเคราะห์ข้อมูลและอธิบายผล</td></tr>
+    <tr><td>5</td><td>Report findings clearly</td><td>สรุปผลและนำเสนออย่างชัดเจน</td></tr>
+  </table>
+
+  <h2><i class="fas fa-robot"></i> § 5. Modern Advancements / วิทยาศาสตร์สมัยใหม่</h2>
+  <div class="card-grid">
+    <div class="info-card"><i class="fas fa-microchip"></i> <strong>Artificial Intelligence (AI)</strong><br>• Drug discovery & climate modeling<br>• Self‑driving cars, personalized medicine</div>
+    <div class="info-card"><i class="fas fa-dna"></i> <strong>CRISPR Gene Editing</strong><br>• Precise DNA editing<br>• Treat genetic diseases, improve crops</div>
+  </div>
+
+  <h2><i class="fas fa-check-circle"></i> § 6. Key Takeaways / สรุปประเด็นสำคัญ</h2>
+  <ul style="background: #eef2f7; padding: 1.2rem 2rem; border-radius: 1.2rem;">
+    <li>✓ Science explains nature with <strong>EVIDENCE</strong>, not superstition.</li>
+    <li>✓ Scientists & inventors have transformed daily life.</li>
+    <li>✓ The Scientific Process gives reliable, repeatable results.</li>
+    <li>✓ Modern science (AI, CRISPR) is still changing our world.</li>
+    <li>✓ วิทยาศาสตร์อธิบายธรรมชาติด้วยหลักฐาน ไม่ใช่ความเชื่อ</li>
+  </ul>
+  
+  <!-- visual extra: inline data/graph hint for quiz -->
+  <div style="background: #fcf8e8; padding: 0.7rem 1rem; border-radius: 1rem; margin-top: 1rem; border-left: 6px solid #f4b842;">
+    <i class="fas fa-chart-line"></i> <strong>Data reference:</strong> Plant growth pattern (Day1=2cm, Day3=4cm, Day5=6cm) → +2cm every 2 days. AI Use by Sector: Healthcare 40%, Transport 25%, Education 20%, Other 15%.
+  </div>
+
+  <!-- ========= 15 MCQs QUIZ (10 min suggested) ========= -->
+  <div class="quiz-container" id="quizSection">
+    <h2 style="border-bottom: none; display: flex; align-items: center; gap: 10px;"><i class="fas fa-pen-alt"></i> 📝 15‑Question Quiz (MCQ) — 10 minutes</h2>
+    <p>Answer all questions. After submitting, you can download your grading report as a Word document.</p>
+    <form id="quizForm">
+      <!-- question 1 to 15 according to worksheet Part A -->
+      <div class="question-item" data-qid="1">
+        <div class="question-text">1. Science is the study of ___ and the behavior of natural things.</div>
+        <div class="options"><label><input type="radio" name="q1" value="A"> A) Magic</label><label><input type="radio" name="q1" value="B"> B) Nature</label><label><input type="radio" name="q1" value="C"> C) Money</label><label><input type="radio" name="q1" value="D"> D) Fashion</label></div>
+      </div>
+      <div class="question-item"><div class="question-text">2. Which person improved the telescope?</div><div class="options"><label><input type="radio" name="q2" value="A"> A) Newton</label><label><input type="radio" name="q2" value="B"> B) Galileo Galilei</label><label><input type="radio" name="q2" value="C"> C) Edison</label><label><input type="radio" name="q2" value="D"> D) Tesla</label></div></div>
+      <div class="question-item"><div class="question-text">3. The first step of the scientific process is:</div><div class="options"><label><input type="radio" name="q3" value="A"> A) Conclusion</label><label><input type="radio" name="q3" value="B"> B) Experiment</label><label><input type="radio" name="q3" value="C"> C) Observation & Problem</label><label><input type="radio" name="q3" value="D"> D) Publishing</label></div></div>
+      <div class="question-item"><div class="question-text">4. A 'testable prediction' is called a:</div><div class="options"><label><input type="radio" name="q4" value="A"> A) Theory</label><label><input type="radio" name="q4" value="B"> B) Hypothesis</label><label><input type="radio" name="q4" value="C"> C) Conclusion</label><label><input type="radio" name="q4" value="D"> D) Guess</label></div></div>
+      <div class="question-item"><div class="question-text">5. Marie Curie is famous for her work on:</div><div class="options"><label><input type="radio" name="q5" value="A"> A) Gravity</label><label><input type="radio" name="q5" value="B"> B) Light Bulbs</label><label><input type="radio" name="q5" value="C"> C) Radioactivity</label><label><input type="radio" name="q5" value="D"> D) Aviation</label></div></div>
+      <div class="question-item"><div class="question-text">6. Edison invented the:</div><div class="options"><label><input type="radio" name="q6" value="A"> A) Telephone</label><label><input type="radio" name="q6" value="B"> B) Airplane</label><label><input type="radio" name="q6" value="C"> C) Light Bulb</label><label><input type="radio" name="q6" value="D"> D) Telescope</label></div></div>
+      <div class="question-item"><div class="question-text">7. The Wright Brothers invented the:</div><div class="options"><label><input type="radio" name="q7" value="A"> A) Telephone</label><label><input type="radio" name="q7" value="B"> B) Airplane</label><label><input type="radio" name="q7" value="C"> C) Telescope</label><label><input type="radio" name="q7" value="D"> D) Press</label></div></div>
+      <div class="question-item"><div class="question-text">8. Which is QUANTITATIVE data?</div><div class="options"><label><input type="radio" name="q8" value="A"> A) Red color</label><label><input type="radio" name="q8" value="B"> B) Sweet smell</label><label><input type="radio" name="q8" value="C"> C) 12 cm tall</label><label><input type="radio" name="q8" value="D"> D) Soft texture</label></div></div>
+      <div class="question-item"><div class="question-text">9. Tesla is famous for ___ current.</div><div class="options"><label><input type="radio" name="q9" value="A"> A) Alternating</label><label><input type="radio" name="q9" value="B"> B) Direct</label><label><input type="radio" name="q9" value="C"> C) Static</label><label><input type="radio" name="q9" value="D"> D) Reverse</label></div></div>
+      <div class="question-item"><div class="question-text">10. CRISPR is mainly used to:</div><div class="options"><label><input type="radio" name="q10" value="A"> A) Build cars</label><label><input type="radio" name="q10" value="B"> B) Edit DNA</label><label><input type="radio" name="q10" value="C"> C) Print books</label><label><input type="radio" name="q10" value="D"> D) Cook food</label></div></div>
+      <div class="question-item"><div class="question-text">11. Look at the table: Day1=2cm, Day3=4cm, Day5=6cm. What will Day 7 likely be?</div><div class="options"><label><input type="radio" name="q11" value="A"> A) 6 cm</label><label><input type="radio" name="q11" value="B"> B) 7 cm</label><label><input type="radio" name="q11" value="C"> C) 8 cm</label><label><input type="radio" name="q11" value="D"> D) 10 cm</label></div></div>
+      <div class="question-item"><div class="question-text">12. Bar chart: Healthcare 40%, Transport 25%, Education 20%, Other 15%. The SECOND highest is:</div><div class="options"><label><input type="radio" name="q12" value="A"> A) Healthcare</label><label><input type="radio" name="q12" value="B"> B) Transport</label><label><input type="radio" name="q12" value="C"> C) Education</label><label><input type="radio" name="q12" value="D"> D) Other</label></div></div>
+      <div class="question-item"><div class="question-text">13. Gutenberg's invention helped to:</div><div class="options"><label><input type="radio" name="q13" value="A"> A) Travel faster</label><label><input type="radio" name="q13" value="B"> B) Build planes</label><label><input type="radio" name="q13" value="C"> C) Spread books & knowledge</label><label><input type="radio" name="q13" value="D"> D) Light homes</label></div></div>
+      <div class="question-item"><div class="question-text">14. Which is the BEST scientific attitude?</div><div class="options"><label><input type="radio" name="q14" value="A"> A) Believe everything</label><label><input type="radio" name="q14" value="B"> B) Be curious & ask why</label><label><input type="radio" name="q14" value="C"> C) Refuse new ideas</label><label><input type="radio" name="q14" value="D"> D) Trust rumors</label></div></div>
+      <div class="question-item"><div class="question-text">15. AI can help scientists with ALL EXCEPT:</div><div class="options"><label><input type="radio" name="q15" value="A"> A) Drug discovery</label><label><input type="radio" name="q15" value="B"> B) Climate modeling</label><label><input type="radio" name="q15" value="C"> C) Replacing evidence</label><label><input type="radio" name="q15" value="D"> D) Personalized medicine</label></div></div>
+    </form>
+    <div style="margin-top: 1.5rem;">
+      <button id="submitQuizBtn"><i class="fas fa-check-circle"></i> Submit Quiz & Get Score</button>
+      <button id="downloadReportBtn" style="background:#3d6b8f;" disabled><i class="fas fa-download"></i> Download Grading Report (Word)</button>
+    </div>
+    <div id="scoreResult" class="score-area"></div>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-chalkboard"></i> Bilingual Grade 7 Science — based on evidence & inquiry | ⏱️ Reading activity + Quiz
+  </div>
+</div>
+
+<script>
+  // Timer functionality for 15-min reading activity
+  let timerInterval = null;
+  let minutes = 15;
+  let seconds = 0;
+  const timerDisplay = document.getElementById('timerDisplay');
+  function updateTimerDisplay() {
+    timerDisplay.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+  }
+  function stopTimer() {
+    if(timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
+  function startTimer() {
+    if(timerInterval) stopTimer();
+    timerInterval = setInterval(() => {
+      if(minutes === 0 && seconds === 0) {
+        stopTimer();
+        alert("⏰ 15-minute reading time is up! Great job. Now proceed to the quiz.");
+        timerDisplay.textContent = "00:00";
+      } else {
+        if(seconds === 0) {
+          minutes--;
+          seconds = 59;
+        } else {
+          seconds--;
+        }
+        updateTimerDisplay();
+      }
+    }, 1000);
+  }
+  function resetTimer() {
+    stopTimer();
+    minutes = 15;
+    seconds = 0;
+    updateTimerDisplay();
+  }
+  document.getElementById('startTimerBtn').addEventListener('click', startTimer);
+  document.getElementById('resetTimerBtn').addEventListener('click', resetTimer);
+  updateTimerDisplay();
+
+  // Answer Key (correct options mapping)
+  const correctAnswers = {
+    q1: 'B', q2: 'B', q3: 'C', q4: 'B', q5: 'C', q6: 'C', q7: 'B', q8: 'C', q9: 'A', q10: 'B',
+    q11: 'C', q12: 'B', q13: 'C', q14: 'B', q15: 'C'
+  };
+  
+  let quizSubmitted = false;
+  let latestScore = 0;
+  let userAnswers = {};
+
+  function computeScore() {
+    let score = 0;
+    for(let i=1; i<=15; i++) {
+      const qName = 'q'+i;
+      const selected = document.querySelector(`input[name="${qName}"]:checked`);
+      if(selected) {
+        userAnswers[qName] = selected.value;
+        if(selected.value === correctAnswers[qName]) score++;
+      } else {
+        userAnswers[qName] = null;
+      }
+    }
+    return score;
+  }
+
+  function enableDownloadButton() { 
+    const btn = document.getElementById('downloadReportBtn');
+    btn.disabled = false; 
+    btn.style.opacity = '1'; 
+    btn.style.background = '#1e4a6e';
+  }
+
+  document.getElementById('submitQuizBtn').addEventListener('click', function() {
+    // gather all answers
+    let score = computeScore();
+    latestScore = score;
+    const total = 15;
+    const percent = Math.round((score/total)*100);
+    const resultDiv = document.getElementById('scoreResult');
+    resultDiv.innerHTML = `<i class="fas fa-chart-simple"></i> Your Score: ${score} / ${total} (${percent}%)<br>
+    ✅ Review: ${score>=12 ? 'Excellent understanding of evidence-based science!' : 'Keep exploring — science is all about curiosity!'}`;
+    quizSubmitted = true;
+    enableDownloadButton();
+  });
+
+  // Generate Word document grading report
+  document.getElementById('downloadReportBtn').addEventListener('click', function() {
+    if(!quizSubmitted) {
+      alert("Please submit your quiz first to generate the grading report.");
+      return;
+    }
+    // recompute to ensure fresh data
+    let finalScore = computeScore();
+    let totalQ = 15;
+    let percent = Math.round((finalScore/totalQ)*100);
+    let date = new Date().toLocaleString();
+    let answerDetails = '';
+    for(let i=1; i<=15; i++) {
+      let qName = 'q'+i;
+      let userVal = userAnswers[qName] || 'Not answered';
+      let correctVal = correctAnswers[qName];
+      let status = (userVal === correctVal) ? '✓ Correct' : '✗ Incorrect';
+      answerDetails += `<tr><td>${i}</td><td>${userVal}</td><td>${correctVal}</td><td>${status}</td></tr>`;
+    }
+    const docHtml = `<!DOCTYPE html>
+    <html>
+    <head><meta charset="UTF-8"><title>Science Grading Report - Grade 7</title><style>body { font-family: 'Times New Roman', Times, serif; margin: 2rem; } h1 { color: #1e4a6e; } table { border-collapse: collapse; width:100%; } th,td { border:1px solid #333; padding: 8px; } .score { font-size:1.2rem; background:#f0f2f5; padding:1rem; }</style></head>
+    <body>
+    <h1>📘 Science Lesson 1: Understanding Our World</h1>
+    <p><strong>Student Report</strong> — Date: ${date}</p>
+    <div class="score"><strong>Total Score: ${finalScore} / ${totalQ} (${percent}%)</strong><br> 
+    ${finalScore>=12 ? "Excellent! You understand the scientific approach." : "Keep reviewing the scientific method and key contributions."}</div>
+    <h2>Detailed Answer Key</h2>
+    <table>
+      <thead><tr><th>Q#</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr></thead>
+      <tbody>${answerDetails}</tbody>
+    </table>
+    <p><em>Science replaces superstition with evidence. Great work exploring scientists, inventions, and the scientific process.</em></p>
+    <p>Generated by Grade 7 Bilingual Science Interactive Note.</p>
+    </body></html>`;
+    const blob = new Blob([docHtml], { type: 'application/msword' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = 'science_grading_report.doc';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  });
+</script>
+</body>
+</html>
